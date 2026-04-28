@@ -1,0 +1,346 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>About Me - Cicii ✿</title>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600&family=Quicksand:wght@400;500;600&family=Cherry+Bomb+One&display=swap"
+      rel="stylesheet"
+    />
+
+    <style>
+      :root {
+        --pink-light: #fff5f7;
+        --pink-soft: #ffebee;
+        --pink-medium: #f8bbd0;
+        --pink-accent: #ff85a2;
+        --pink-dark: #f06292;
+        --text-color: #8d6e63;
+        --white-glass: rgba(255, 255, 255, 0.85);
+      }
+
+      @keyframes floating {
+        0% {
+          transform: translateY(0px);
+        }
+        50% {
+          transform: translateY(-10px);
+        }
+        100% {
+          transform: translateY(0px);
+        }
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      body {
+        background-color: var(--pink-light);
+        font-family: "Quicksand", sans-serif;
+        display: flex;
+        justify-content: center;
+        padding: 40px 15px;
+        color: var(--text-color);
+        margin: 0;
+        /* Background pattern lebih lucu */
+        background-image:
+          radial-gradient(var(--pink-medium) 0.8px, transparent 0.8px),
+          radial-gradient(var(--pink-medium) 0.8px, transparent 0.8px);
+        background-size: 30px 30px;
+        background-position:
+          0 0,
+          15px 15px;
+      }
+
+      .container {
+        width: 100%;
+        max-width: 450px;
+        background: var(--white-glass);
+        backdrop-filter: blur(12px);
+        border-radius: 50px;
+        padding: 40px 25px;
+        box-shadow: 0 20px 40px rgba(255, 133, 162, 0.2);
+        border: 6px solid white;
+        text-align: center;
+        position: relative;
+        overflow: hidden;
+      }
+
+      .container::before {
+        content: "🌸";
+        position: absolute;
+        top: 10px;
+        left: 10px;
+        font-size: 25px;
+        opacity: 0.6;
+      }
+      .container::after {
+        content: "🌷";
+        position: absolute;
+        bottom: 10px;
+        right: 10px;
+        font-size: 25px;
+        opacity: 0.6;
+      }
+
+      .profile-frame {
+        margin: 0 auto 25px;
+        width: 160px;
+        height: 160px;
+        position: relative;
+        border-radius: 50%;
+        background: linear-gradient(135deg, #ffc1e3, #f8bbd0);
+        padding: 6px;
+        box-shadow: 0 10px 25px rgba(248, 187, 208, 0.6);
+        animation: floating 4s ease-in-out infinite;
+      }
+
+      .profile-frame img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        border-radius: 50%;
+        border: 4px solid white;
+      }
+
+      h1 {
+        font-family: "Dancing Script", cursive;
+        color: var(--pink-accent);
+        font-size: 2.8rem;
+        margin: 10px 0;
+        text-shadow: 2px 2px white;
+      }
+
+      .bubble {
+        background: white;
+        border: 2px dashed var(--pink-medium);
+        border-radius: 30px;
+        padding: 20px;
+        margin: 20px 0;
+        font-size: 0.95rem;
+        line-height: 1.6;
+        position: relative;
+        transition: 0.3s;
+      }
+
+      .bubble:hover {
+        border-style: solid;
+        transform: scale(1.02);
+      }
+
+      .pink-pill {
+        background: linear-gradient(to right, #f8bbd0, #ffc1e3);
+        color: white;
+        display: inline-block;
+        padding: 0px 25px;
+        border-radius: 50px;
+        margin: 15px 0;
+        box-shadow: 0 4px 10px rgba(248, 187, 208, 0.5);
+      }
+
+      .pink-pill h1 {
+        font-size: 1.8rem;
+        color: white;
+        text-shadow: none;
+        margin: 5px 0;
+      }
+
+      .tiny-facts-list {
+        list-style: none;
+        padding: 0;
+        margin: 0;
+        text-align: left;
+      }
+
+      .tiny-facts-list li {
+        margin-bottom: 12px;
+        padding-left: 30px;
+        position: relative;
+        font-weight: 500;
+      }
+
+      .tiny-facts-list li::before {
+        content: "🎀";
+        position: absolute;
+        left: 0;
+        font-size: 0.9rem;
+      }
+
+      .photo-card {
+        background: white;
+        border-radius: 35px;
+        overflow: hidden;
+        margin: 25px 0;
+        padding: 10px;
+        border: 1px solid var(--pink-soft);
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
+      }
+
+      .photo-card img {
+        width: 100%;
+        border-radius: 25px;
+        display: block;
+        transition: transform 0.6s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+      }
+
+      .photo-card:hover img {
+        transform: scale(1.05) rotate(1deg);
+      }
+
+      .photo-grid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 12px;
+        padding: 10px;
+      }
+
+      .grid-item {
+        aspect-ratio: 1 / 1;
+        overflow: hidden;
+        border-radius: 18px;
+        box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05);
+      }
+
+      .grid-item img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+      }
+
+      .photo-caption {
+        padding: 15px;
+        background: #fdf2f4;
+        border-radius: 20px;
+        margin: 10px;
+        font-size: 0.85rem;
+        font-weight: 500;
+        color: #6d4c41;
+        line-height: 1.5;
+        border-left: 4px solid var(--pink-accent);
+      }
+
+      .lily-section img {
+        border: 4px solid white;
+        box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+      }
+
+      .footer-text {
+        font-size: 0.85rem;
+        color: var(--pink-accent);
+        font-weight: 600;
+        margin-top: 10px;
+        display: block;
+      }
+
+      ::-webkit-scrollbar {
+        width: 8px;
+      }
+      ::-webkit-scrollbar-track {
+        background: var(--pink-light);
+      }
+      ::-webkit-scrollbar-thumb {
+        background: var(--pink-medium);
+        border-radius: 10px;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="container">
+      <div class="profile-frame">
+        <img src="./assets/images/Image1.jpg" alt="Foto Cicii" />
+      </div>
+
+      <h1>About Me</h1>
+
+      <div class="bubble">
+        hi, aku cicii ✿ soft but chaotic sometimes suka hal hal lucu, pink, dan
+        yang bikin hati tenang type orang yg gampang baper tapi juga gampang
+        ketawa tapi aga ngeselin kata org humm… oiya aku lagi belajar jadi versi
+        terbaik dari diri sendiri 💭
+      </div>
+
+      <div class="pink-pill"><h1>tiny facts</h1></div>
+
+      <div class="bubble">
+        <ul class="tiny-facts-list">
+          <li>aku suka banget warna pink & bunga lily</li>
+          <li>kadang overthinking, tapi juga penuh sayang</li>
+          <li>love language: perhatian kecil, quality time</li>
+          <li>gampang kangen orang yang aku sayang</li>
+          <li>terakhir aku itu pecinta kucing 🫶🏻🐈</li>
+        </ul>
+      </div>
+
+      <div class="photo-card">
+        <img src="./assets/images/Image2.jpeg" alt="foto aku dan cwokku ♡" />
+      </div>
+
+      <div class="bubble lily-section" style="text-align: right">
+        <img
+          src="./assets/images/Image3.jpeg"
+          style="border-radius: 20px; width: 100%; margin-bottom: 12px"
+          alt="Cimeng"
+        />
+        <span style="font-size: 0.85rem">
+          ini cimengku 🐱💗 kucing kesayanganku, temen rebahan & temen cerita
+          juga kadang nyebelin suka curi ikan... tapi tetep sayang.
+        </span>
+      </div>
+
+      <div class="bubble lily-section" style="text-align: left">
+        <img
+          src="./assets/images/Image5.jpeg"
+          style="border-radius: 20px; width: 100%; margin-bottom: 12px"
+          alt="foto warna pink dan bunga lily"
+        />
+        <div style="font-size: 0.85rem">
+          pink is not just a color, it’s my mood 💗 and lily… bunga yang selalu
+          bikin hati aku tenang 🌷 simple, soft, and pretty…
+        </div>
+      </div>
+
+      <div class="photo-card">
+        <div class="photo-grid">
+          <div class="grid-item">
+            <img src="./assets/images/Image4.png" alt="Momen 1" />
+          </div>
+          <div class="grid-item">
+            <img src="./assets/images/Image6.png" alt="Momen 2" />
+          </div>
+          <div class="grid-item">
+            <img src="./assets/images/Image7.png" alt="Momen 3" />
+          </div>
+          <div class="grid-item">
+            <img src="./assets/images/Image8.png" alt="Momen 4" />
+          </div>
+          <div class="grid-item">
+            <img src="./assets/images/Image9.png" alt="Momen 5" />
+          </div>
+          <div class="grid-item">
+            <img src="./assets/images/Image10.png" alt="Momen 6" />
+          </div>
+        </div>
+
+        <div class="photo-caption">
+          ini momen aku sama pacarku di roblox ✨ simple, tapi bikin aku seneng
+          banget karena yang penting bukan gamenya, tapi orangnya
+        </div>
+      </div>
+
+      <div class="bubble" style="background: #fffafa; border-style: solid">
+        <div style="font-size: 0.88rem; font-style: italic">
+          di antara semua hal sederhana, aku cuma mau tetap jadi aku yang suka
+          pink, lily, dan prasetyono putra.
+          <br />
+          <br />
+          thank you for scrolling my little world 🌸
+
+          <br />
+          <br />see you again in my next story 💭💗
+        </div>
+      </div>
+    </div>
+  </body>
+</html>
